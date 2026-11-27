@@ -8,7 +8,7 @@ export default function App() {
   return (
     <main className="page">
       <h1>Projet DevOps &amp; Observabilité</h1>
-      <p>Page React déployée automatiquement par une chaîne CI/CD</p>
+      <p>Page React de David déployée automatiquement par une chaîne CI/CD</p>
       <div className="chaine">
         {CHAINE.map((outil, i) => (
           <span key={outil}>
