@@ -3,10 +3,11 @@
 set -euo pipefail
 ACTION=$1; SRC=$2; TAG=$3
 IMAGE="webapp-react:$TAG"
-eval "$(minikube docker-env)"
 case "$ACTION" in
   build)
-    docker build --build-arg BUILD_NUMBER="$TAG" -t "$IMAGE" "$SRC" ;;
+    docker build --build-arg BUILD_NUMBER="$TAG" -t "$IMAGE" "$SRC"
+    echo "Transfert de l'image dans Minikube..."
+    minikube image load "$IMAGE" ;;
   deploy)
     sed "s|IMAGE_PLACEHOLDER|$IMAGE|" "$SRC/k8s/deployment.yaml" | kubectl apply -f -
     kubectl rollout status deployment/webapp-react --timeout=600s
